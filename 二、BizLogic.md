@@ -33,7 +33,19 @@
 	<extras>
 		<extra type="base_url">
 	                <des>如果配置了base_url，当前接口使用这个服务地址</des>
-			<value>https://rm.api.weibo.com/2/</value>
+			<value></value>
+		</extra>
+                <extra type="cache_enable">
+                        <des>设置为true说明该接口开启缓存，且使用cache_utility缓存策略</des>
+			<value>true</value>
+		</extra>
+		<extra type="cache_utility">
+                        <des>配置该接口的缓存策略</des>
+			<value></value>
+		</extra>
+                <extra type="http">
+                        <des>如果配置了http，当前接口使用这个数据传输协议</des>
+			<value></value>
 		</extra>
 	</extras>
 </setting>
