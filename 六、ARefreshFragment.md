@@ -10,7 +10,7 @@ Aisen微博中，有相当数量的刷新列表界面，写一个刷新列表界
 针对这些需求，ARefreshFragment维护了（**failure、empty、loading、content这类逻辑是ABaseFragment中处理的逻辑**）
 
  * BaseAdapter
-  * 列表数据
+  * 列表数据
  * PagingTask
   * 分页线程
  * Paging
