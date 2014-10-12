@@ -82,7 +82,7 @@ Paging的页码，在刷新数据时，会自动根据刷新状态RefreshMode将
 ```java
 	@Override
 	protected AbstractItemView<StatusContent> newItemView() {
-		return new ItemView(this, true);
+		return new ItemView();
 	}
 ```
 示例
@@ -119,3 +119,14 @@ class FriendshipItemView extends AbstractItemView<WeiBoUser> {
 		
 	}
 ```
+
+### 其他
+ * 可以保存列表最后阅读坐标
+  * 实现public String getLastReadKey()方法即可
+ * 缓存数据过期，自动刷新列表
+  * workInBackground返回的数据实现[IResult](https://github.com/wangdan/AisenForAndroid/blob/master/AisenForAndroid/src/com/m/support/iclass/IResult.java)接口，而且设置expired()为true代表时效过期
+ * 全部加载完了
+  * workInBackground返回的数据实现[IResult](https://github.com/wangdan/AisenForAndroid/blob/master/AisenForAndroid/src/com/m/support/iclass/IResult.java)接口，而且设置noMore()为true代表数据全部加载完了
+
+## Sample
+请参考Aisen微博朋友圈的关注、粉丝、互粉界面代码，是比较简单的刷新列表界面。[IResult](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/ui/fragment/friendship/AFriendshipFragment.java)
