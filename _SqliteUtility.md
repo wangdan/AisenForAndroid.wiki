@@ -43,4 +43,7 @@ public class StatusContent implements Serializable {
 >com_m_common_createat
 >>类型为text，额外字段，标志当前的数据在db的新建或者更新时间，单位为s
 
-例如Aisen微博，关注、粉丝、互粉等数据的数据类型均为[WeiBoUser](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/sdk/org/sina/android/bean/WeiBoUser.java)，所以使用com_m_common_key字段标志区分，而且以 com_m_common_owner字段标志所有者(不同的授权账号)。具体代码见[FriendDB](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/db/FriendDB.java)
+例如Aisen微博的关注、粉丝、互粉等数据的数据类型均为[WeiBoUser](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/sdk/org/sina/android/bean/WeiBoUser.java)，所以使用com_m_common_key字段标志区分，而且以 com_m_common_owner字段标志所有者(不同的授权账号)。具体代码见[FriendDB](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/db/FriendDB.java)
+
+## 须知
+具体的增删改查代码，大家去看Aisen微博的代码吧，这里[FriendMentionDB](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/db/FriendMentionDB.java)有，这里[AccountDB](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/db/AccountDB.java)也有，这里[EmotionsDB](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/db/EmotionsDB.java)还有，Aisen微博中所有针对数据库操作都是使用SqliteUtility
