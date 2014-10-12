@@ -80,6 +80,13 @@ ImageConfig.setDisplayer(new FadeInDisplayer());
 
 ## 配置DownloadProcess
 ```java
-ImageConfig..setProgress(new DownloadProgress());
+ImageConfig.setProgress(new DownloadProgress());
 ```
 回调图片加载状态，以及加载进度，具体使用请看[PictureFragment](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/ui/fragment/picture/PictureFragment.java) 
+
+## 单独下载图片
+不需要显示在ImageView，加载图片数据。
+```java
+// 该方法不是异步方法，如果要获取图片数据，请通过ImageConfig.DownloadProcess回调获取
+BitmapLoader.doDownload(String imageUrl, final ImageConfig config) throws Exception;
+```
