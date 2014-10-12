@@ -11,8 +11,8 @@ Aisen微博中，有相当数量的刷新列表界面，写一个刷新列表界
 
  * BaseAdapter
   * 列表数据
- * PagingTask
-  * 分页线程
+ * PagingTask
+  * 分页线程
  * Paging
   * 分页配置：page页码分页、timeline时间线分页、cursor光标分页等等
  * ItemView
