@@ -1,14 +1,15 @@
 ## 说明
 Aisen微博中，有相当数量的刷新列表界面，写一个刷新列表界面，不管是GridView或者ListView，大致有这些业务逻辑需要处理。
+
  * 通过业务接口加载数据，包括缓存数据(缓存数据时效过期，自动刷新列表)
  * 根据上拉、下拉不同的刷新状态装配数据至adapter
  * 分页处理
  * 实现adapter的getView
  * 其他
 
-针对这些需求，ARefreshFragment维护了
+针对这些需求，ARefreshFragment维护了（**failure、empty、loading、content这类逻辑是ABaseFragment中处理的逻辑**）
 
- * BaseAdapter
+ * BaseAdapter
   * 列表数据
  * PagingTask
   * 分页线程
@@ -16,8 +17,6 @@ Aisen微博中，有相当数量的刷新列表界面，写一个刷新列表界
   * 分页配置：page页码分页、timeline时间线分页、cursor光标分页等等
  * ItemView
   * 就是adapter的getView()方法
-
-**failure、empty、loading、content这类逻辑是ABaseFragment中处理的逻辑**
 
 完成一个刷新列表界面，基于ARefreshFragment，你只需要做3件事
 
