@@ -17,16 +17,32 @@ Aisen微博中，有相当数量的刷新列表界面，不管是GridView或者L
 
 ### 实现PagingTask
 ```java
-	class Task extends PagingTask<Void, Void, Result> {
+	class F extends PagingTask<Void, Void, Result> {
 
+		
+		/**
+		 * 将DTO数据转换成List<DTO>
+		 * @param result
+		 * @return
+		 */
 		@Override
-		protected List<WeiBoUser> parseResult(Void result) {
+		protected List<WeiBoUser> parseResult(Result result) {
 			return null;
 		}
 
+		/**
+		 * RefreshMode.refresh:下拉刷新
+		 * RefreshMode.update:上拉刷新或者加载更多
+		 * RefreshMode.reset:通过加载的新数据，重置当前列表数据
+		 * 
+		 * previousPage:上一页页码
+		 * nextPage:下一页页码
+		 */
 		@Override
-		protected Void workInBackground(com.m.ui.fragment.ARefreshFragment.RefreshMode mode, String previousPage, String nextPage, Void... params)
+		protected Void workInBackground(RefreshMode mode, String previousPage, String nextPage, Void... params)
 				throws TaskException {
+			
+			
 			return null;
 		}
 		
