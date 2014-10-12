@@ -16,7 +16,24 @@
 
 ## 示例代码
 ```java
-BitmapLoader.display(BitmapOwner owner, String url, ImageView imageView, ImageConfig ImageConfig)
+ImageConfig config = new ImageConfig();
+if (large)
+	config.setId("status_" + large + "_" + AppSettings.getPicLargeMode());
+else 
+	config.setId("status_thumb");
+config.setLoadfaildBitmapRes(R.drawable.bg_timeline_loading);
+config.setLoadingBitmapRes(R.drawable.bg_timeline_loading);
+config.setMaxWidth(imgRect.right - imgRect.left);
+config.setMaxHeight(imgRect.bottom - imgRect.top);
+if (url.equals(picUrls[i].getThumbnail_pic()))
+	config.setBitmapCompress(TimelineThumbBitmapCompress.class);
+else if (AppSettings.getPicLargeMode() == 0)
+	config.setBitmapCompress(Timeline9ggBitmapCompress.class);
+else
+	config.setBitmapCompress(TimelineBitmapCompress.class);
+					
+BitmapLoader.getInstance().display(this, url, imgView, config);
+
 ```
 
 ## 配置Downloader
