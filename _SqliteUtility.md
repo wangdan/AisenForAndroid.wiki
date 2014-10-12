@@ -47,3 +47,6 @@ public class StatusContent implements Serializable {
 
 ## 须知
 具体的增删改查代码，大家去看Aisen微博的代码吧，这里[FriendMentionDB](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/db/FriendMentionDB.java)有，这里[AccountDB](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/db/AccountDB.java)也有，这里[EmotionsDB](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/db/EmotionsDB.java)还有，Aisen微博中所有针对数据库操作都是使用SqliteUtility
+
+## 注意
+当一个对象的属性发生更改时，如果是新增属性，则数据库表会自动新增对应的字段，值默认为null，如果是删除属性，那么没辙了，因为sqlite没有允许删除字段操作。
