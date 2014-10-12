@@ -13,3 +13,21 @@
  * 一个主线程ABaseTask都具有一个id，开启一个线程后，会停止掉正在运行的具有相同id的其他线程
  * 主线程ABaseTask运行后会计数，每运行一次计数+1，线程计数通过getTaskCount(String taskId)获得
  * getTaskCacheMode(WorkTask)方法，根据判断这个task的计数，如果是1，就代表第一次执行线程，当然缓存模式就是CacheMode.auto。(auto就是如果有缓存就返回缓存，如果没有缓存就加载网络数据)
+
+## ABaseTask
+就是根据WorkTask的各个方法，判断当前的视图状态，用来控制4种视图的visiable.
+
+## 注意
+ABaseFragment不具体关心4种视图分别是什么，只保留4个视图的id引用
+```java
+	@ViewInject(idStr = "layoutLoading")
+	View loadingLayout;// 加载中视图
+	@ViewInject(idStr = "layoutLoadFailed")
+	View loadFailureLayout;// 加载失败视图
+	@ViewInject(idStr = "layoutContent")
+	View contentLayout;// 内容视图
+	@ViewInject(idStr = "layoutEmpty")
+	View emptyLayout;// 空视图
+
+```
+所以，layout可以随意配置。
