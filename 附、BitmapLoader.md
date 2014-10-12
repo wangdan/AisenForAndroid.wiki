@@ -17,19 +17,30 @@
 ## 示例代码
 ```java
 ImageConfig config = new ImageConfig();
+// 同一张图片，根据大图或者小图模式会保存不同的压缩缓存，例如大图模式时9宫格或者自动排版时，图片的最大显示尺寸是不一样的
+// 不同的二级缓存，使用id区分
 if (large)
 	config.setId("status_" + large + "_" + AppSettings.getPicLargeMode());
 else 
 	config.setId("status_thumb");
+// 加载失败显示的图片
 config.setLoadfaildBitmapRes(R.drawable.bg_timeline_loading);
+// 加载中显示的图片
 config.setLoadingBitmapRes(R.drawable.bg_timeline_loading);
+// 加载的图片的最大尺寸宽度
 config.setMaxWidth(imgRect.right - imgRect.left);
+// 加载的图片的最大尺寸高度
 config.setMaxHeight(imgRect.bottom - imgRect.top);
+
+// 不同情况下，图片压缩方式是不一样的
 if (url.equals(picUrls[i].getThumbnail_pic()))
+// 小图片不需要压缩
 	config.setBitmapCompress(TimelineThumbBitmapCompress.class);
-else if (AppSettings.getPicLargeMode() == 0)
+else if (AppSettings.getPicLargeMode() == 1)
+// 9宫格图片压缩
 	config.setBitmapCompress(Timeline9ggBitmapCompress.class);
 else
+// 自动排版压缩
 	config.setBitmapCompress(TimelineBitmapCompress.class);
 					
 BitmapLoader.getInstance().display(this, url, imgView, config);
