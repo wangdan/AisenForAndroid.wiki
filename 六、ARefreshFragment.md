@@ -1,19 +1,23 @@
-Aisen微博中，有相当数量的刷新列表界面，不管是GridView或者ListView，共同点在于相同是adapter，相同的分页业务逻辑等。所以，ARefreshFragment，维护了
- * BaseAdapter
-  * 列表数据
- * PagingTask
-  * 分页线程
-
-## 特点
-写一个刷新列表界面，大致有这些业务逻辑需要处理。**failure、empty、loading、content这类逻辑是ABaseFragment中处理的逻辑**
- * 通过业务接口加载数据，包括缓存数据
- * 缓存数据时效过期，自动刷新列表
+## 说明
+Aisen微博中，有相当数量的刷新列表界面，写一个刷新列表界面，不管是GridView或者ListView，大致有这些业务逻辑需要处理。
+ * 通过业务接口加载数据，包括缓存数据(缓存数据时效过期，自动刷新列表)
  * 根据上拉、下拉不同的刷新状态装配数据至adapter
- * 分页处理：page页面分页、timeline时间线分页、cursor光标分页等等
+ * 分页处理
  * 设置ItemView，以及ItemView视图的资源重用。包括ItemView中的ImageView资源管理
  * 其他
+所以，ARefreshFragment，维护了
+ * BaseAdapter
+  * 列表数据
+ * PagingTask
+  * 分页线程
+ * Paging
+  * 分页配置：page页码分页、timeline时间线分页、cursor光标分页等等
+ * ItemView
+  * 就是adapter的getView()方法
 
-等等以上，通过ARefreshFragment，你只需要做3件事
+**failure、empty、loading、content这类逻辑是ABaseFragment中处理的逻辑**
+
+完成一个刷新列表界面，基于ARefreshFragment，你只需要做3件事
 
 ### 实现PagingTask
 ```java
@@ -50,4 +54,21 @@ Aisen微博中，有相当数量的刷新列表界面，不管是GridView或者L
 
 ```
 
-维护一个BaseAdapter，维护一个PagingTask分页线程，功能就是在Aisen微博中有大量的列表界面，一般的
+在requestData(RefreshMode)方法中，调用线程
+```java
+	@Override
+	protected void requestData(RefreshMode mode) {
+		new f(mode).execute();
+	}
+
+```
+
+### Paging配置
+```java
+	@Override
+	protected IPaging<T, Ts> configPaging() {
+		return new Paging();
+	}
+
+```
+如果是普通的page页码分页方式(就是从1开始页码自增方式)，可以设置[PageIndexPaging](https://github.com/wangdan/AisenForAndroid/blob/master/AisenForAndroid/src/com/m/support/paging/PageIndexPaging.java)，如果是timeline时间线分页方式，请参考Aisen微博的微博分页[TimelinePagingProcessor](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/paging/TimelinePagingProcessor.java) ，如果是cursor分页方式，请参考Aisen微博的朋友圈分页[FriendshipPagingProcessor](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/paging/FriendshipPagingProcessor.java)。
