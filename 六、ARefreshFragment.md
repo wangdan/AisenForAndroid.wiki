@@ -124,9 +124,9 @@ class FriendshipItemView extends AbstractItemView<WeiBoUser> {
  * 可以保存列表最后阅读坐标
   * 实现public String getLastReadKey()方法即可
  * 缓存数据过期，自动刷新列表
-  * workInBackground返回的数据实现[IResult](https://github.com/wangdan/AisenForAndroid/blob/master/AisenForAndroid/src/com/m/support/iclass/IResult.java)接口，而且设置expired()为true代表时效过期
+  * workInBackground返回的DTO实现[IResult](https://github.com/wangdan/AisenForAndroid/blob/master/AisenForAndroid/src/com/m/support/iclass/IResult.java)接口，而且设置expired()为true代表时效过期
  * 全部加载完了
-  * workInBackground返回的数据实现[IResult](https://github.com/wangdan/AisenForAndroid/blob/master/AisenForAndroid/src/com/m/support/iclass/IResult.java)接口，而且设置noMore()为true代表数据全部加载完了
+  * workInBackground返回的DTO实现[IResult](https://github.com/wangdan/AisenForAndroid/blob/master/AisenForAndroid/src/com/m/support/iclass/IResult.java)接口，而且设置noMore()为true代表数据全部加载完了
 
 ## Sample
 请参考Aisen微博朋友圈的关注、粉丝、互粉界面代码，是比较简单的刷新列表界面。[AFriendshipFragment.java](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/ui/fragment/friendship/AFriendshipFragment.java)
