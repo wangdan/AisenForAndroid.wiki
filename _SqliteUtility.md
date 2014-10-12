@@ -33,9 +33,9 @@ public class StatusContent implements Serializable {
 数据库的table以Object的完成包路径为表面，所有属性为字段新建表，属性如果是基本类型，则表字段类型为对应的text或者int类型。如果是其他，例如一个属性是对象引用，则这个字段类型创建为text且数据转换为gson数据和再保存。table保留四个字段_id、com_m_common_owner、com_m_common_key、com_m_common_createat。
 >_id
 >>类型为int，table主键自增
-### com_m_common_owner
-类型为text，额外字段，标志当前的数据所有者。
-### com_m_common_key
-类型为text，额外字段，标志当前的数据类型
-### com_m_common_createat
-类型为text，额外字段，标志当前的数据在db的新建或者更新时间，单位为s
+>com_m_common_owner
+>>类型为text，额外字段，标志当前的数据所有者。
+>com_m_common_key
+>>类型为text，额外字段，标志当前的数据类型
+>com_m_common_createat
+>>类型为text，额外字段，标志当前的数据在db的新建或者更新时间，单位为s
