@@ -67,8 +67,52 @@ Aisen微博中，有相当数量的刷新列表界面，写一个刷新列表界
 ```java
 	@Override
 	protected IPaging<T, Ts> configPaging() {
-		return new Paging();
+		return new PageIndexPaging();
 	}
 
 ```
 如果是普通的page页码分页方式(就是从1开始页码自增方式)，可以设置[PageIndexPaging](https://github.com/wangdan/AisenForAndroid/blob/master/AisenForAndroid/src/com/m/support/paging/PageIndexPaging.java)，如果是timeline时间线分页方式，请参考Aisen微博的微博分页[TimelinePagingProcessor](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/paging/TimelinePagingProcessor.java) ，如果是cursor分页方式，请参考Aisen微博的朋友圈分页[FriendshipPagingProcessor](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/support/paging/FriendshipPagingProcessor.java)。
+
+### ItemView配置
+什么是ItemView，说起Adapter你一定很熟悉，而且你一定会写一个ViewHolder，在这里，你只需要实现newItemView()配置，就OK了。ItenView就是针对Adapter的getView方法实现的。
+**ItemView中，可以使用ViewInject自动绑定视图**
+```java
+	@Override
+	protected AbstractItemView<StatusContent> newItemView() {
+		return new ItemView(this, true);
+	}
+```
+示例
+```java
+// 朋友圈的关注、粉丝、互粉ItemView
+class FriendshipItemView extends AbstractItemView<WeiBoUser> {
+
+		@ViewInject(id = R.id.imgPhoto)
+		ImageView imgPhoto;
+		@ViewInject(id = R.id.txtName)
+		TextView txtName;
+		@ViewInject(id = R.id.txtRemark)
+		TextView txtRemark;
+		
+		@Override
+		public int inflateViewId() {
+			return R.layout.item_friendship;
+		}
+
+		@Override
+		public void bindingData(View convertView, WeiBoUser data) {
+			BitmapLoader.getInstance().display(AFriendshipFragment.this, 
+							AisenUtil.getUserPhoto(data), imgPhoto, ImageConfigUtils.getPhotoConfig());
+			txtName.setText(AisenUtil.getUserScreenName(data));
+			if (!TextUtils.isEmpty(data.getRemark())) {
+				txtRemark.setVisibility(View.VISIBLE);
+				
+				txtRemark.setText(data.getRemark());
+			}
+			else {
+				txtRemark.setVisibility(View.GONE);
+			}
+		}
+		
+	}
+```
