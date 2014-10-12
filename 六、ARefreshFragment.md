@@ -3,9 +3,11 @@ Aisen微博中，有相当数量的刷新列表界面，写一个刷新列表界
  * 通过业务接口加载数据，包括缓存数据(缓存数据时效过期，自动刷新列表)
  * 根据上拉、下拉不同的刷新状态装配数据至adapter
  * 分页处理
- * 设置ItemView，以及ItemView视图的资源重用。包括ItemView中的ImageView资源管理
+ * 实现adapter的getView
  * 其他
-所以，ARefreshFragment，维护了
+
+针对这些需求，ARefreshFragment维护了
+
  * BaseAdapter
   * 列表数据
  * PagingTask
@@ -64,6 +66,8 @@ Aisen微博中，有相当数量的刷新列表界面，写一个刷新列表界
 ```
 
 ### Paging配置
+Paging的页码，在刷新数据时，会自动根据刷新状态RefreshMode将previousPage、nextPage设置给PagingTask
+
 ```java
 	@Override
 	protected IPaging<T, Ts> configPaging() {
