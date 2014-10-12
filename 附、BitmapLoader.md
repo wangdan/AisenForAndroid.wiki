@@ -85,8 +85,24 @@ ImageConfig.setProgress(new DownloadProgress());
 回调图片加载状态，以及加载进度，具体使用请看[PictureFragment](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/ui/fragment/picture/PictureFragment.java) 
 
 ## 单独下载图片
-不需要显示在ImageView，加载图片数据。
+不需要显示在ImageView，加载图片数据。该方法不是异步方法，如果要获取图片数据，请通过ImageConfig.DownloadProcess回调获取。
 ```java
-// 该方法不是异步方法，如果要获取图片数据，请通过ImageConfig.DownloadProcess回调获取
 BitmapLoader.doDownload(String imageUrl, final ImageConfig config) throws Exception;
+```
+
+## 获取缓存图片文件
+```java
+public File getCacheFile(String url);// 原始图片文件
+public File getCompressCacheFile(String url, String imageId);// 缓存图片文件
+```
+
+## 清理缓存
+```java
+public void clearCache();// 只会清理内存中的缓存
+```
+
+## 停止下载
+// 如果ImageConfig配置了BitmapOwner，例如AbaseFragment，在AbaseFragment的onDestory方法时会调用这个方法，示意当一个界面被销毁时，清理当前界面正在加载的图片
+```java
+public void cancelPotentialTask(BitmapOwner owner);
 ```
