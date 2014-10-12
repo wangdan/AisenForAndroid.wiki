@@ -10,7 +10,6 @@
 ## 说明
 一个界面只有一个主线程ABaseTask用来回调界面，例如初次进入界面，默认调用requestData()方法，就会开启一个ABaseTask，在onPrepare()时，显示Loading视图，当workInBackground(Params... params)执行完毕后，如果是onSuccess(Result result)，就回调显示Content视图，虽然是onSuccess，但是加载数据为空时，显示Empty视图。如果是onFailure(TaskException exception)，就回调显示Failure视图。大致流程是这样，流程图，等我会画图时再补上吧。
 
-## 注意
- * 一个主线程ABaseTask都具有一个id，开启一个线程后，会停止掉同样id的正在运行的其他线程
- * 主线程ABaseTask运行后会计数，每运行一次计数+1
- * getTaskCacheMode(WorkTask)方法，是这样定义的，如果初次进入界面，主线程AbaseTask计数肯定是1。getTaskCacheMode方法中会判断这个task的计数，如果是1，就代表第一次执行线程，当然缓存模式是CacheMode.auto。
+ * 一个主线程ABaseTask都具有一个id，开启一个线程后，会停止掉正在运行的具有相同id的其他线程
+ * 主线程ABaseTask运行后会计数，每运行一次计数+1，线程计数通过getTaskCount(String taskId)获得
+ * getTaskCacheMode(WorkTask)方法，根据判断这个task的计数，如果是1，就代表第一次执行线程，当然缓存模式就是CacheMode.auto。(auto就是如果有缓存就返回缓存，如果没有缓存就加载网络数据)
