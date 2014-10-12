@@ -66,3 +66,20 @@ config.setDownloaderClass(DrawableDownloader);
 BitmapLoader.getInstance().display(null, "aisen", imageView, config);// 位于drawable/aisen.png
 		
 ```
+
+## 配置BitmapDownloader
+```java
+ImageConfig.setBitmapCompress(Timeline9ggBitmapCompress.class);
+```
+根据情况，自行对图片进行压缩，压缩后的图片将保留在二级缓存中
+
+## 配置Displayer
+```java
+ImageConfig.setDisplayer(new FadeInDisplayer());
+```
+
+## 配置DownloadProcess
+```java
+ImageConfig..setProgress(new DownloadProgress());
+```
+回调图片加载状态，以及加载进度，具体使用请看[PictureFragment](https://github.com/wangdan/AisenWeiBo/blob/master/AisenWeiBo/src/org/aisen/weibo/sina/ui/fragment/picture/PictureFragment.java) 
