@@ -1,1 +1,1 @@
-在智能家居项目方法，同一个接口，在不同的网络情况切换网络通讯协议，网段内wifi socket协议通讯，网段外soap+http协议通讯，与硬件主板bluetooth socket协议通讯，基于HttpUtility，随意切换
+待续
