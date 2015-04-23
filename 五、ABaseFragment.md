@@ -30,4 +30,6 @@
 
 ## 效果图
 
+![](https://github.com/wangdan/AisenForAndroid/raw/master/screenshots/abasesample.gif)
+
 ## 流程图
