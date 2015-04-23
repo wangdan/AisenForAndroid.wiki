@@ -1,3 +1,7 @@
+## 代码示例
+
+[ABaseSample](https://github.com/wangdan/AisenForAndroid/blob/master/AisenSample/src/com/example/aisensample/ui/fragment/ABaseSample.java)
+
 ## 效果图
 
 ![](https://github.com/wangdan/AisenForAndroid/raw/master/screenshots/abasesample.gif)
