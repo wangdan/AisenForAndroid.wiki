@@ -1,3 +1,11 @@
+## 效果图
+
+![](https://github.com/wangdan/AisenForAndroid/raw/master/screenshots/abasesample.gif)
+
+## 流程图
+
+
+
 ## 功能
  * 维护ABaseTask线程
   * Fragment在Destory时会停止
@@ -27,9 +35,3 @@
 **ABaseTask**
 
 根据WorkTask的回调方法，根据当前的状态，切换4种视图的visiable属性。
-
-## 效果图
-
-![](https://github.com/wangdan/AisenForAndroid/raw/master/screenshots/abasesample.gif)
-
-## 流程图
