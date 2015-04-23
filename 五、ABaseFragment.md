@@ -1,16 +1,18 @@
 ## 示例
 
 **代码**
+
 [ABaseSample](https://github.com/wangdan/AisenForAndroid/blob/master/AisenSample/src/com/example/aisensample/ui/fragment/ABaseSample.java)
 
 **布局**
+
 [ui_a_base](https://github.com/wangdan/AisenForAndroid/blob/master/AisenSample/res/layout/ui_a_base.xml)
 
 **效果图**
+
 ![](https://github.com/wangdan/AisenForAndroid/raw/master/screenshots/abasesample.gif)
 
-## 流程图
-
+**流程图**
 
 
 ## 功能
