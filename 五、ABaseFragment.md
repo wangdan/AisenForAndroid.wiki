@@ -1,6 +1,3 @@
-## 效果图
-
-
 ## 功能
  * 维护线程，Fragment销毁会停止ABaseTask
  * 基本视图流程控制
@@ -26,5 +23,9 @@
 
 在layout中如果存在这四个视图，会根据ABaseTask的状态自动切换视图状态
 
-## ABaseTask
-根据WorkTask的各个回调方法，判断当前的视图状态，用来控制4种视图的visiable属性.
+**ABaseTask**
+根据WorkTask的回调方法，根据当前的状态，切换4种视图的visiable属性.
+
+## 效果图
+
+## 流程图
