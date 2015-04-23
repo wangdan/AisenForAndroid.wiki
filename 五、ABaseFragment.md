@@ -9,6 +9,8 @@
   * Failure视图，用于显示一个错误信息（网络异常、业务异常或者其他）界面视图，一般包含一个重新加载button
   * Empty视图，用于显示一个空视图
 
+>示例comm_lay_swiperefreshlist.xml
+
 **认准这4个id**
 
 ```java
@@ -23,9 +25,6 @@
 ```
 
 在layout中如果存在这四个视图，会根据ABaseTask的状态自动切换视图状态
-
->示例
-comm_lay_swiperefreshlist.xml
 
 ## ABaseTask
 根据WorkTask的各个回调方法，判断当前的视图状态，用来控制4种视图的visiable属性.
